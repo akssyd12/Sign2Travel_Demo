@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!-- 개발 서버용 HTTP 허용 -->
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="true">ceprj2.gachon.ac.kr</domain>
+        <domain includeSubdomains="true">localhost</domain>
+        <domain includeSubdomains="true">10.0.2.2</domain>
+        <domain includeSubdomains="true">127.0.0.1</domain>
+    </domain-config>
+
+    <!--
+    프로덕션 배포 시에는 위 설정을 제거하고 HTTPS만 사용하세요!
+    또는 특정 도메인만 허용하세요.
+    -->
+</network-security-config>

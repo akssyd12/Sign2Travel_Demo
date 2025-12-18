@@ -1,0 +1,128 @@
+############################################################
+# Sign2Travel (v0.5src) - ROOT .gitignore
+# 구조: v0.5src/{ai,mobile,videos,web,...}
+############################################################
+
+# =========================
+# Secrets / env
+# =========================
+**/.env
+**/.env.*
+!**/.env.example
+!**/.env.sample
+
+# key/cert files
+**/*.pem
+**/*.key
+**/*.p12
+**/*.jks
+
+# common secret config filenames (너무 광범위한 *secret*/*token* 대신)
+**/*secrets*.yml
+**/*secrets*.yaml
+**/*secret*.properties
+**/*secret*.json
+**/*credentials*.json
+**/*service-account*.json
+
+# =========================
+# OS / Editor
+# =========================
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*.tmp
+
+# IntelliJ / Android Studio
+**/.idea/
+**/*.iml
+
+# VSCode
+**/.vscode/
+
+# =========================
+# Python
+# =========================
+**/__pycache__/
+**/*.pyc
+**/*.pyo
+**/*.pyd
+**/.pytest_cache/
+**/.mypy_cache/
+**/.ruff_cache/
+**/.ipynb_checkpoints/
+**/venv/
+**/.venv/
+
+# Python logs
+**/*.log
+**/logs/
+
+# =========================
+# AI data / outputs (대용량, 학습 산출물)
+# =========================
+# 서버에서 링크 걸어둔 데이터 폴더(심볼릭 링크 포함)
+ai/aidata
+ai/dataset_output
+
+# 학습 데이터/출력 이름이 다를 때 대비(선택)
+ai_data/
+data/
+dataset/
+datasets/
+outputs/
+runs/
+
+# 모델 가중치(기본: git에 안 올림. 필요하면 이 줄들 삭제)
+**/*.pt
+**/*.pth
+**/*.ckpt
+**/*.onnx
+**/*.tflite
+**/*.h5
+
+# 검사용 모델만 추적
+!ai/models/*.pt
+!ai/models/*.pth
+!ai/models/*.ckpt
+
+# =========================
+# Videos (업로드/생성 mp4 등 대용량)
+# =========================
+videos/uploads/
+videos/generated/
+**/videos/uploads/
+**/videos/generated/
+
+# =========================
+# Java / Spring Boot (Gradle)
+# =========================
+**/.gradle/
+**/build/
+**/out/
+**/*.class
+**/*.jar
+**/*.war
+
+# =========================
+# Web Frontend (Node)
+# =========================
+**/node_modules/
+**/.next/
+**/dist/
+**/.cache/
+
+# =========================
+# Android (mobile)
+# =========================
+mobile/**/.gradle/
+mobile/**/build/
+mobile/**/app/build/
+mobile/**/local.properties
+
+# APK/AAB: 기본은 무시하되, 루트 apk/ 폴더는 예외로 추적 가능
+*.apk
+*.aab
+!apk/*.apk
+!apk/*.aab
